@@ -1,0 +1,20 @@
+<!doctype html>
+<!--
+UTF-8。本文件是原项目的完整 HTML 入口，业务逻辑保持原样。
+本地副本：D:\CodexData\Work\Codex\圣诞树_国内访问副本_20261126\index.html
+运行依赖全部使用同目录的本地文件，不请求外部 CDN。
+部署时必须一并上传 style.css、app.js、photos.js、其余 JS/MJS 模块、photos/ 和 assets/。
+手势模型位于 assets/hand/hand_landmarker.task；WASM 位于 assets/hand/wasm/。
+仅上传 index.html 不会包含上述资源，不能单文件运行。
+摄像头要求有效的 HTTPS（或 localhost）、浏览器支持及用户授权。
+未在 Gitee Pages 实际部署验证，无法承诺该托管平台的可用性或权限策略。
+-->
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#110b0d"><title>岁岁年年，都是你 · 粉金圣诞树</title><meta name="description" content="把每一年的心动，挂成一棵粉色与金色的圣诞树。"><link rel="stylesheet" href="style.css?v=5"></head>
+<body><main id="stage" aria-label="粉色与金色的三维圣诞树，支持拖动旋转和缩放"></main>
+<header><div class="eyebrow"><span></span> ONLY YOU, EVERY YEAR <span></span></div><h1>岁岁年年，都是你</h1><p>把每一年的心动，都藏进这片星光。</p></header>
+<aside class="signature"><span>FOR ALL OUR</span><em>Christmases</em><small>此刻，往后 · 皆是你</small></aside>
+<div id="loading" role="status">正在为你点亮圣诞树…</div><div id="toast" role="status"></div>
+<footer><p class="hint">360° 自由环绕 · 滚轮 / 双指缩放 · 点击相框查看照片</p><nav aria-label="圣诞树控制"><button id="rotate" aria-pressed="true">暂停旋转</button><button id="scatter" aria-pressed="false">星光散开</button><button id="gestures" aria-expanded="false" aria-controls="handPanel">手势控制</button><button id="album">我们的相册</button><button id="reset">重置视角</button><button id="fullscreen" aria-label="切换全屏">全屏</button></nav><p class="note" id="photoNote">每一张照片，都是一颗星</p></footer>
+<aside id="handPanel" hidden aria-label="摄像头手势控制"><div class="hand-heading"><strong>用手心，点亮星光</strong><button id="handClose" aria-label="关闭手势面板">×</button></div><div class="hand-preview"><video id="handVideo" autoplay muted playsinline></video><canvas id="handOverlay" width="640" height="480"></canvas></div><div class="hand-info"><p id="handStatus" role="status">正在准备手势识别…</p><p>张掌散开 · 挥动改变视角<br>拇指＋食指捏合：查看照片<br>拇指＋中指捏合：退出，保持散开<br>握拳：收起照片并聚合</p><button id="handStart" disabled>开启摄像头</button><p class="hand-privacy">画面仅在本机识别，不录制、不上传。</p></div></aside><div id="handCursor" hidden aria-hidden="true"></div>
+<dialog id="viewer" aria-label="金色相框照片"><button id="closePhoto" aria-label="关闭照片">×</button><div class="photo-mat"><img id="largePhoto" alt="我们的回忆"></div></dialog>
+<script src="photos.js?v=5"></script><script type="module" src="app.js?v=7"></script></body></html>
