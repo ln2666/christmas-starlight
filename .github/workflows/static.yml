@@ -21,6 +21,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Prepare separate zella website
+        run: |
+          mkdir -p '圣诞树_免费发布_20261126/zella'
+          unzip -q zella-site.zip -d '圣诞树_免费发布_20261126/zella'
+          test -s '圣诞树_免费发布_20261126/zella/index.html'
+          test -s '圣诞树_免费发布_20261126/zella/assets/hand/hand_landmarker.task'
       - name: Upload complete website
         uses: actions/upload-pages-artifact@v3
         with:
